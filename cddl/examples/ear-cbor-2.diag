@@ -1,0 +1,30 @@
+{
+  265: "tag:ietf.org,2026:rats/ear#07",
+  6: 1666529184,
+  1004: {
+    0: "https://veraison-project.org",
+    1: "vts 0.0.1"
+  },
+  266: {
+    "cpu": << 61(18([
+      << {1: -7} >>,
+      {},
+      << {
+        265: "tag:ietf.org,2026:rats/ear#07",
+        6: 1666529150,
+        1004: {
+          0: "https://vendor-a.example/cc-verifier",
+          1: "cc-verifier 1.2.0"
+        },
+        266: {
+          "platform": {
+            1000: 2,
+            1001: { 4: 2 }
+          }
+        }
+      } >>,
+      h'0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'
+    ])) >>,
+    "gpu": "eyJhbGciOiJFUzI1NiJ9.eyJlYXRfcHJvZmlsZSI6InRhZzppZXRmLm9yZywyMDI2OnJhdHMvZWFyIzA3In0.c2lnbmF0dXJl"
+  }
+}
