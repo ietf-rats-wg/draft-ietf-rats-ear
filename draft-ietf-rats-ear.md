@@ -1078,30 +1078,25 @@ example are provided below.
 ~~~
 =============== NOTE: '\' line wrapping per RFC 8792 ================
 {
-    "ear_token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJlYXIucmF3L\
-WV2aWRlbmNlIjoiTnpRM01qWTVOek0yTlRZek56UUsiLCJlYXIudmVyaWZpZXItaWQiO\
-nsiYnVpbGQiOiJ2dHMgMC4wLjEiLCJkZXZlbG9wZXIiOiJodHRwczovL3ZlcmFpc29uL\
-XByb2plY3Qub3JnIn0sImVhdF9wcm9maWxlIjoidGFnOmdpdGh1Yi5jb20sMjAyMzp2Z\
-XJhaXNvbi9lYXIiLCJpYXQiOjEuNjY2NTI5MTg0ZSswOSwianRpIjoiNTViOGIzZmFkO\
-GRkMWQ4ZWFjNGU0OGYxMTdmZTUwOGIxMWY4NDRkOWYwMTg5YmZlZDliODc1MTVhNjc1N\
-DI2NCIsIm5iZiI6MTY3NzI0Nzg3OSwic3VibW9kcyI6eyJQQVJTRUNfVFBNIjp7ImVhc\
-i5hcHByYWlzYWwtcG9saWN5LWlkIjoiaHR0cHM6Ly92ZXJhaXNvbi5leGFtcGxlL3Bvb\
-GljeS8xLzYwYTAwNjhkIiwiZWFyLnN0YXR1cyI6ImFmZmlybWluZyIsImVhci50cnVzd\
-HdvcnRoaW5lc3MtdmVjdG9yIjp7ImV4ZWN1dGFibGVzIjoyLCJoYXJkd2FyZSI6Miwia\
-W5zdGFuY2UtaWRlbnRpdHkiOjJ9LCJlYXIudmVyYWlzb24ua2V5LWF0dGVzdGF0aW9uI\
-jp7ImFrcHViIjoiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFY2pTc\
-DhfTVdNM2d5OFR1Z1dPMVRwUVNqX3ZJa3NMcEMtZzhsNVMzbHBHYjdQV1dHb0NBakVQO\
-F9BNTlWWndMWGd3b1p6TjBXeHVCUGpwYVdpV3NmQ1EifX19fQ.3Ym-f1LEgamxePUM7h\
-6Y2RJDGh9eeL0xKor0n1wE9jdAnLNwm3rTKFV2S2LbqVFoDtK9QGalT2t5RnUdfwZNmg\
-",
+    "ear_token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJlYXRfcHJvZ\
+mlsZSI6InRhZzppZXRmLm9yZywyMDI2OnJhdHMvZWFyIzA3IiwiaWF0IjoxNjY2NTI5M\
+Tg0LCJlYXJfdmVyaWZpZXJfaWQiOnsiZGV2ZWxvcGVyIjoiaHR0cHM6Ly92ZXJhaXNvb\
+i1wcm9qZWN0Lm9yZyIsImJ1aWxkIjoidnRzIDAuMC4xIn0sImVhcl9yYXdfZXZpZGVuY\
+2UiOlsiYXBwbGljYXRpb24vdm5kLmV2aWRlbmNlIiwiTnpRM01qWTVOek0yTlRZek56U\
+UsiXSwic3VibW9kcyI6eyJQQVJTRUNfVFBNIjp7ImVhcl9zdGF0dXMiOiJhZmZpcm1pb\
+mciLCJlYXJfdHJ1c3R3b3J0aGluZXNzX3ZlY3RvciI6eyJleGVjdXRhYmxlcyI6Miwia\
+GFyZHdhcmUiOjIsImluc3RhbmNlLWlkZW50aXR5IjoyfSwiZWFyX2FwcHJhaXNhbF9wb\
+2xpY3lfaWRzIjpbImh0dHBzOi8vdmVyYWlzb24uZXhhbXBsZS9wb2xpY3kvMS82MGEwM\
+DY4ZCJdfX19.1omxEJ0lktZryDn-DNQRqRbHtGgGDnxaV9kVKelzwh0FdJFma1HOtAAm\
+KEpdFtDs-tTVM4WYRXgk08xpXkRHbQ",
     "trusted_verifiers": {
         "keys": [
             {
                 "alg": "ES256",
                 "crv": "P-256",
                 "kty": "EC",
-                "x": "usWxHK2PmfnHKwXPS54m0kTcGJ90UiglWiGahtagnv8",
-                "y": "IBOL-C3BttVivg-lSreASjpkttcsz-1rb7btKLv8EX4"
+                "x": "tWSiehHCQAipjUIaZNFYL_yGQoKr4iBrzwKbe9HZpE4",
+                "y": "pOBmm99Yedgbv0S7dqau8q5ouYjJm8ZAhSNlLoI85bY"
             }
         ]
     }
