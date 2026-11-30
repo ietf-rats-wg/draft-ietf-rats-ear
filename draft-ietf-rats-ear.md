@@ -1112,7 +1112,7 @@ F9BNTlWWndMWGd3b1p6TjBXeHVCUGpwYVdpV3NmQ1EifX19fQ.3Ym-f1LEgamxePUM7h\
 <cref>Note to RFC Editor: please remove before publication.</cref>
 
 The list of currently open issues for this document can be found at
-[](https://github.com/thomas-fossati/draft-ear/issues).
+[](https://github.com/ietf-rats-wg/draft-ietf-rats-ear/issues)
 
 # Acknowledgments
 {:numbered="false"}
@@ -1127,6 +1127,7 @@ Jerry Yu,
 Mikko Ylinen,
 Raghuram Yeluri,
 Simon Frost,
+Steven Bellock,
 Tobin Feldman-Fitzthum,
 Yogesh Deshpande
 for helpful comments and discussions that have shaped this document.
