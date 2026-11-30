@@ -477,8 +477,11 @@ This is the only alternative that supports a Component Verifier whose EAR uses a
 different serialization than the enclosing token (e.g., a JWT-serialized
 sub-EAR nested inside a CWT-serialized top-level EAR, or vice versa).
 The nested token's encoding is self-describing, so the consumer needs no
-out-of-band knowledge of it: for CBOR it is given by the CBOR tag found after
-removing the byte string wrapping, for JSON by the `JSON-Selector` name
+out-of-band knowledge of it.
+In a CBOR EAR, a JWT is a text string and a CWT is a byte string that wraps a
+CBOR-tagged CWT.  The CBOR tag found after removing the byte string wrapping
+identifies the type of token.
+In a JSON EAR, it is given by the `JSON-Selector` name, `"JWT"` or `"CBOR"`
 ({{Section 4.2.18 of -eat}}).
 EAR restricts `Nested-Token` to its `"JWT"` and `"CBOR"` forms; the
 `"BUNDLE"` and `"DIGEST"` forms defined by {{-eat}} for detached claims-sets
@@ -540,7 +543,7 @@ case there is only one Attester, the labelling can be freely chosen because
 there is no ambiguity.
 
 ~~~cbor-diag
-{::include cddl/examples/ear-json-1.diag}
+{::include-fold cddl/examples/ear-json-1.diag}
 ~~~
 {: #fig-ex-json-1 title="JSON claims-set: contraindicated appraisal" }
 
@@ -582,9 +585,18 @@ The example in {{fig-ex-cbor-1}} is semantically equivalent to that in
 more compact CBOR serialization of the EAR claims-set.
 
 ~~~cbor-diag
-{::include cddl/examples/ear-cbor-1.diag}
+{::include-fold cddl/examples/ear-cbor-1.diag}
 ~~~
 {: #fig-ex-cbor-1 title="CBOR claims-set: contraindicated appraisal" }
+
+The example in {{fig-ex-cbor-2}} shows the two ways a `Nested-Token` can appear in a CBOR EAR (see {{sec-nested-submods}}).
+The "cpu" submod is a CWT, carried as a byte string that wraps a CBOR-tagged CWT (tag 61 COSE_Sign1).
+The "gpu" submod is a JWT, carried as a text string.
+
+~~~cbor-diag
+{::include-fold cddl/examples/ear-cbor-2.diag}
+~~~
+{: #fig-ex-cbor-2 title="CBOR claims-set: nested tokens" }
 
 
 # EAR Extensions {#sec-extensions}
