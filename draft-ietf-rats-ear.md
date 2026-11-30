@@ -735,8 +735,8 @@ fit".
 The organization responsible for this implementation is Project Veraison, a
 Linux Foundation project hosted at the Confidential Computing Consortium.
 
-The organization currently provides three separate implementations: one in
-Golang, one in Rust and another in C17.
+The organization currently provides four separate implementations: one in
+Golang, one in Rust, one in Python and another in C17.
 
 The developers can be contacted on the Zulip channel:
 [](https://veraison.zulipchat.com/#narrow/stream/357929-EAR/).
@@ -747,7 +747,7 @@ The software, hosted at [](https://github.com/veraison/ear), provides a Golang
 package that allows encoding, decoding, signing and verification of EAR
 payloads together with a CLI (`arc`) to create, verify and visualize EARs on
 the command line.
-The maturity level is currently alpha, and only the JWT serialization is
+The maturity level is currently alpha; both JWT and CWT serializations are
 implemented.
 The license is Apache 2.0.
 The package is used by the Project Veraison Verifier to produce Attestation
@@ -767,11 +767,17 @@ Results.
 
 The software, hosted at [](https://github.com/veraison/rust-ear), provides a
 Rust (2021 edition) library that allows verification and partial decoding of
-EAR payloads. The maturity level is currently pre-alpha, with limitted
-algorithm support.  Both JWT and COSE serializations are implemented.  The
+EAR payloads. The maturity level is currently alpha.
+Both JWT and COSE serializations are implemented.  The
 license is Apache 2.0.  The library targets Verifiers that need to produce
 Attestation Results as well as Relying Party applications that need to verify
 and consume Attestation Results.
+
+### `github.com/veraison/python-ear`
+
+The software, hosted at [](https://github.com/veraison/python-ear), provides a Python library that allows verification and decoding of EAR payloads.
+The maturity level is currently pre-alpha; both JWT and CWT serializations are implemented.
+The library targets Relying Party applications that need to verify Attestation Results.
 
 # Security Considerations {#sec-sec-cons}
 
