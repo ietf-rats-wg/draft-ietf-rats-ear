@@ -517,8 +517,9 @@ embedded in-band as a nested `EAR`, because it happens to use the same
 confidential computing Verifier, whose EAR is tunnelled opaquely as a
 `Nested-Token`, JWT-serialized regardless of the serialization of the
 enclosing token.
-The Lead Verifier's `ear_status` reflects the worst status found across all
-three; the one it cannot itself parse is accounted for as `incomplete`.
+The Lead Verifier's `ear_status` reflects the worst status found across all three.
+It cannot itself parse the "gpu" submod, which is therefore accounted for as `incomplete`, and the top-level `ear_status` is `incomplete` even though "cvm" is `affirming` and "cpu" is `warning`.
+The top-level `ear_components_bound` is `could-not-determine`: the Lead Verifier cannot read the result for "gpu", so it cannot evaluate the bindings in use across the three.
 
 ~~~cbor-diag
 {::include-fold cddl/examples/ear-json-3.diag}
@@ -547,13 +548,15 @@ there is no ambiguity.
 The breakdown of the trustworthiness vector is as follows:
 
 * Instance Identity (affirming): recognized and not compromised
-* Configuration (warning): known vulnerabilities
+* Configuration (none): no claim being made
 * Executables (contraindicated): contraindicated run-time
 * File System (none): no claim being made
 * Hardware (affirming): genuine
 * Runtime Opaque (none): no claim being made
 * Storage Opaque (none): no claim being made
 * Sourced Data (none): no claim being made
+
+The example also carries an `ear_input_digest` ({{sec-ear-input-digest}}), the key that the Attester uses to authenticate itself to its peer (`eat_transport_identity_key`, {{sec-transport-identity-key}}), and a key to wrap a secret for the Attester with (`eat_secret_wrapping_keys`, {{sec-secret-wrapping-keys}}).
 
 The example in {{fig-ex-json-2}} contains the appraisal for a composite device
 with two Attesters named "CCA Platform" and "CCA Realm" respectively.
@@ -567,6 +570,7 @@ reference values for the "CCA Realm" executables (i.e., the confidential
 computing workload) may not be known to the CCA platform Verifier.
 In such cases, it is up to the downstream entity (typically, the Relying Party)
 to complete the partial appraisal.
+The `ear_components_bound` claim is absent because no binding is in use between the two Attesters ({{sec-components-bound}}).
 
 ~~~cbor-diag
 {::include cddl/examples/ear-json-2.diag}
@@ -580,6 +584,7 @@ to complete the partial appraisal.
 The example in {{fig-ex-cbor-1}} is semantically equivalent to that in
 {{fig-ex-json-1}}.  It shows the same "contraindicated" appraisal using the
 more compact CBOR serialization of the EAR claims-set.
+The only difference in representation is that the CBOR example identifies the transport identity key by its SHA-256 digest, whereas the JSON example carries the key itself; both identify the same key.
 
 ~~~cbor-diag
 {::include cddl/examples/ear-cbor-1.diag}
@@ -678,6 +683,8 @@ EAR defines a TEEP application extension for the purpose of conveying such claim
 {::include cddl/ext-teep.cddl}
 ~~~
 {: #fig-cddl-teep title="TEEP Extension (CDDL Definition)" }
+
+The JSON and CBOR examples below are independent: they do not convey the same appraisal.
 
 ### JSON Serialization Example
 
@@ -1071,30 +1078,25 @@ example are provided below.
 ~~~
 =============== NOTE: '\' line wrapping per RFC 8792 ================
 {
-    "ear_token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJlYXIucmF3L\
-WV2aWRlbmNlIjoiTnpRM01qWTVOek0yTlRZek56UUsiLCJlYXIudmVyaWZpZXItaWQiO\
-nsiYnVpbGQiOiJ2dHMgMC4wLjEiLCJkZXZlbG9wZXIiOiJodHRwczovL3ZlcmFpc29uL\
-XByb2plY3Qub3JnIn0sImVhdF9wcm9maWxlIjoidGFnOmdpdGh1Yi5jb20sMjAyMzp2Z\
-XJhaXNvbi9lYXIiLCJpYXQiOjEuNjY2NTI5MTg0ZSswOSwianRpIjoiNTViOGIzZmFkO\
-GRkMWQ4ZWFjNGU0OGYxMTdmZTUwOGIxMWY4NDRkOWYwMTg5YmZlZDliODc1MTVhNjc1N\
-DI2NCIsIm5iZiI6MTY3NzI0Nzg3OSwic3VibW9kcyI6eyJQQVJTRUNfVFBNIjp7ImVhc\
-i5hcHByYWlzYWwtcG9saWN5LWlkIjoiaHR0cHM6Ly92ZXJhaXNvbi5leGFtcGxlL3Bvb\
-GljeS8xLzYwYTAwNjhkIiwiZWFyLnN0YXR1cyI6ImFmZmlybWluZyIsImVhci50cnVzd\
-HdvcnRoaW5lc3MtdmVjdG9yIjp7ImV4ZWN1dGFibGVzIjoyLCJoYXJkd2FyZSI6Miwia\
-W5zdGFuY2UtaWRlbnRpdHkiOjJ9LCJlYXIudmVyYWlzb24ua2V5LWF0dGVzdGF0aW9uI\
-jp7ImFrcHViIjoiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFY2pTc\
-DhfTVdNM2d5OFR1Z1dPMVRwUVNqX3ZJa3NMcEMtZzhsNVMzbHBHYjdQV1dHb0NBakVQO\
-F9BNTlWWndMWGd3b1p6TjBXeHVCUGpwYVdpV3NmQ1EifX19fQ.3Ym-f1LEgamxePUM7h\
-6Y2RJDGh9eeL0xKor0n1wE9jdAnLNwm3rTKFV2S2LbqVFoDtK9QGalT2t5RnUdfwZNmg\
-",
+    "ear_token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJlYXRfcHJvZ\
+mlsZSI6InRhZzppZXRmLm9yZywyMDI2OnJhdHMvZWFyIzA3IiwiaWF0IjoxNjY2NTI5M\
+Tg0LCJlYXJfdmVyaWZpZXJfaWQiOnsiZGV2ZWxvcGVyIjoiaHR0cHM6Ly92ZXJhaXNvb\
+i1wcm9qZWN0Lm9yZyIsImJ1aWxkIjoidnRzIDAuMC4xIn0sImVhcl9yYXdfZXZpZGVuY\
+2UiOlsiYXBwbGljYXRpb24vdm5kLmV2aWRlbmNlIiwiTnpRM01qWTVOek0yTlRZek56U\
+UsiXSwic3VibW9kcyI6eyJQQVJTRUNfVFBNIjp7ImVhcl9zdGF0dXMiOiJhZmZpcm1pb\
+mciLCJlYXJfdHJ1c3R3b3J0aGluZXNzX3ZlY3RvciI6eyJleGVjdXRhYmxlcyI6Miwia\
+GFyZHdhcmUiOjIsImluc3RhbmNlLWlkZW50aXR5IjoyfSwiZWFyX2FwcHJhaXNhbF9wb\
+2xpY3lfaWRzIjpbImh0dHBzOi8vdmVyYWlzb24uZXhhbXBsZS9wb2xpY3kvMS82MGEwM\
+DY4ZCJdfX19.1omxEJ0lktZryDn-DNQRqRbHtGgGDnxaV9kVKelzwh0FdJFma1HOtAAm\
+KEpdFtDs-tTVM4WYRXgk08xpXkRHbQ",
     "trusted_verifiers": {
         "keys": [
             {
                 "alg": "ES256",
                 "crv": "P-256",
                 "kty": "EC",
-                "x": "usWxHK2PmfnHKwXPS54m0kTcGJ90UiglWiGahtagnv8",
-                "y": "IBOL-C3BttVivg-lSreASjpkttcsz-1rb7btKLv8EX4"
+                "x": "tWSiehHCQAipjUIaZNFYL_yGQoKr4iBrzwKbe9HZpE4",
+                "y": "pOBmm99Yedgbv0S7dqau8q5ouYjJm8ZAhSNlLoI85bY"
             }
         ]
     }
