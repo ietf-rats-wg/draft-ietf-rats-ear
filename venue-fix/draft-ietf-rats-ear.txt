@@ -2165,7 +2165,7 @@ Appendix C.  Open Issues
    // Note to RFC Editor: please remove before publication.
 
    The list of currently open issues for this document can be found at
-   https://github.com/ietf-rats-wg/draft-ietf-rats-ear/issues
+   https://github.com/ietf-rats-wg/draft-ietf-rats-ear/issues.
 
 Acknowledgments
 
