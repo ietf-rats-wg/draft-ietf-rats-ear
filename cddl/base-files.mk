@@ -4,6 +4,7 @@ EAR_BASE_FRAGS += claims-map.cddl
 EAR_BASE_FRAGS += topology.cddl
 EAR_BASE_FRAGS += transport-identity-key.cddl
 EAR_BASE_FRAGS += secret-wrapping-keys.cddl
+EAR_BASE_FRAGS += freshness-model.cddl
 
 EAR_BASE_EXAMPLES += examples/ear-cbor-1.diag
 EAR_BASE_EXAMPLES += examples/ear-json-1.diag

@@ -13,6 +13,7 @@ EAR = {
   ? raw-evidence-label => cmw-record
   eat.submods-label => { + text => $submod-value }
   ? eat.nonce-label => eat.nonce-type
+  ? eat-freshness-model-label => freshness-model-type
   ? topology-label => topology-type
   ? input-digest-label => mc.digest
   ? components-bound-label => components-bound-type
