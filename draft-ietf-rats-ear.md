@@ -210,6 +210,9 @@ as JWT, the nonce MUST be base64url encoded without padding, resulting in a
 string between 12 and 86 bytes long.
 See {{Section 4.1 of -eat}}.
 
+`em` (optional)
+: An Epoch Marker {{-epoch-markers}} that conveys the freshness of the Attestation Results, as an alternative to `eat_nonce` when the epoch-based model is used.
+
 `eat_freshness_model` (optional)
 : The freshness model ({{sec-freshness-model}}) the Verifier applied to produce this EAR.
 
@@ -315,6 +318,11 @@ It reflects Evidence freshness rather than Attestation Results freshness.
 Specifically, it reflects the freshness of the Evidence whose Attestation Results are contained in this appraisal record.
 This is useful when the Relying Party is the challenger in the remote attestation protocol and needs to verify that the nonce in the supplied Evidence matches, without having to parse the Evidence format.
 See also {{Section 4.1 of -eat}}.
+
+`em` (optional)
+: The Epoch Marker {{-epoch-markers}} extracted from Evidence corresponding to this appraisal record.
+Note that this is entirely distinct from the Epoch Marker in {{sec-ear}}.
+It reflects Evidence freshness rather than Attestation Results freshness, in the same way as `eat_nonce`.
 
 `eat_freshness_model` (optional)
 : The freshness model ({{sec-freshness-model}}) under which the Evidence corresponding to this appraisal record was produced.
@@ -630,6 +638,15 @@ more compact CBOR serialization of the EAR claims-set.
 {::include cddl/examples/ear-cbor-1.diag}
 ~~~
 {: #fig-ex-cbor-1 title="CBOR claims-set: contraindicated appraisal" }
+
+The example in {{fig-ex-cbor-2}} shows an "affirming" appraisal that uses the epoch-based freshness model.
+Both the EAR and the appraisal record contain an Epoch Marker in `em`, which is a CBOR epoch-based time (tag 1).
+The JSON serialization of the same claim-set uses the base64url encoding without padding of the CBOR-encoded Epoch Marker.
+
+~~~cbor-diag
+{::include cddl/examples/ear-cbor-2.diag}
+~~~
+{: #fig-ex-cbor-2 title="CBOR claims-set: epoch-based freshness" }
 
 
 # EAR Extensions {#sec-extensions}

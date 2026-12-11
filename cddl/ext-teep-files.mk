@@ -5,6 +5,7 @@ EAR_EXT_TEEP_FRAGS += topology.cddl
 EAR_EXT_TEEP_FRAGS += transport-identity-key.cddl
 EAR_EXT_TEEP_FRAGS += secret-wrapping-keys.cddl
 EAR_EXT_TEEP_FRAGS += freshness-model.cddl
+EAR_EXT_TEEP_FRAGS += epoch-marker.cddl
 EAR_EXT_TEEP_FRAGS += ext-teep.cddl
 EAR_EXT_TEEP_FRAGS += generic-non-empty.cddl
 EAR_EXT_TEEP_FRAGS += untagged-coswid.cddl

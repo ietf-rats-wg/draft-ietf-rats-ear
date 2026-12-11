@@ -8,6 +8,7 @@ EAR-appraisal = {
   ? trustworthiness-vector-details-label => trustworthiness-vector-details
   ? appraisal-policy-ids-label => [ + text ]
   ? eat.nonce-label => eat.nonce-type
+  ? em-label => em-type
   ? eat-freshness-model-label => freshness-model-type
   ? attester-claims-label => claims-map-type
   ? verifier-claims-label => claims-map-type
