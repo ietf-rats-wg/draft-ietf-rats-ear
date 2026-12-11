@@ -66,6 +66,7 @@ informative:
   RFC9839: unicode-subsets
   RFC9334: rats-arch
   I-D.ietf-rats-multi-verifier: multi-verifier
+  I-D.ietf-rats-epoch-markers: epoch-markers
   I-D.ietf-rats-corim: corim
   I-D.ffm-rats-cca-token: cca-token
   RFC7942: impl-status
@@ -209,6 +210,12 @@ as JWT, the nonce MUST be base64url encoded without padding, resulting in a
 string between 12 and 86 bytes long.
 See {{Section 4.1 of -eat}}.
 
+`em` (optional)
+: An Epoch Marker {{-epoch-markers}} that conveys the freshness of the Attestation Results, as an alternative to `eat_nonce` when the epoch-based model is used.
+
+`eat_freshness_model` (optional)
+: The freshness model ({{sec-freshness-model}}) the Verifier applied to produce this EAR.
+
 `ear_device_topology` (optional)
 : A map that describes the graph of the Component Attesters of a Composite Attester using adjacency lists.
 Component Attesters are represented by their corresponding labels in the `submods` claim.
@@ -311,6 +318,15 @@ It reflects Evidence freshness rather than Attestation Results freshness.
 Specifically, it reflects the freshness of the Evidence whose Attestation Results are contained in this appraisal record.
 This is useful when the Relying Party is the challenger in the remote attestation protocol and needs to verify that the nonce in the supplied Evidence matches, without having to parse the Evidence format.
 See also {{Section 4.1 of -eat}}.
+
+`em` (optional)
+: The Epoch Marker {{-epoch-markers}} extracted from Evidence corresponding to this appraisal record.
+Note that this is entirely distinct from the Epoch Marker in {{sec-ear}}.
+It reflects Evidence freshness rather than Attestation Results freshness, in the same way as `eat_nonce`.
+
+`eat_freshness_model` (optional)
+: The freshness model ({{sec-freshness-model}}) under which the Evidence corresponding to this appraisal record was produced.
+Note that this is entirely distinct from the freshness model in {{sec-ear}}.
 
 `ear_attester_claims` (optional)
 : A map containing claims with Attester authority, i.e., claims extracted from the appraised Evidence.
@@ -431,6 +447,43 @@ A nested submod that carries no claim does not contribute a value.
 
 A `bound` value does not imply that the individual components are trustworthy.
 For example, the Realm token of a CCA Attester {{-cca-token}} can be bound to the Platform token while `ear_status` is `incomplete` because the Realm measurements have not been corroborated.
+
+## Freshness Model {#sec-freshness-model}
+
+{{Section 10 of -rats-arch}} defines three models for conveying freshness: nonce-based, timestamp-based and epoch-based.
+The `eat_freshness_model` claim specifies which model applies, so that a Relying Party does not have to infer it from the presence of other claims, such as `eat_nonce`, `iat` or `em` {{-epoch-markers}}.
+The inference is unreliable when more than one such claim is present.
+For example, this may occur when a nonce is echoed inside an Epoch Marker or when `iat` is used to simply express the time at which the EAR was issued.
+
+This claim is not specific to EAR; it can also be used in Evidence to state the freshness model used by the Attester.
+In EAR, the exact meaning depends on where the claim is found:
+
+EAR ({{sec-ear}})
+: The model the Verifier applied to the Attestation Results.
+It is determined by the appraisal API exposed by the Verifier, which defines the freshness inputs it accepts.
+
+EAR-appraisal ({{sec-ear-appraisal}})
+: The model under which the appraised Evidence was produced, as observed by the Verifier.
+It is determined by the Evidence collection API exposed by the Attester, which is usually outside the control of the Verifier.
+When the Evidence carries `eat_freshness_model`, the Verifier reports that value.
+
+The value is one of the following, serialized as a string in JSON and as an integer in CBOR:
+
+{:vspace}
+`nonce` (1)
+: Nonce-based freshness ({{Section 10.1 of -rats-arch}}), conveyed in `eat_nonce`.
+
+`timestamp` (2)
+: Timestamp-based freshness ({{Section 10.2 of -rats-arch}}), conveyed in `iat`.
+
+`epoch` (3)
+: Epoch-based freshness ({{Section 10.3 of -rats-arch}}), conveyed in `em` {{-epoch-markers}}.
+
+The set of values mirrors the freshness models defined in {{Section 10 of -rats-arch}}, and it is not extensible.
+Supporting a new model requires updating the RATS architecture specification first.
+
+The absence of the claim means that the model is not stated.
+This does not imply that no freshness mechanism is in use.
 
 ## Details Claims {#sec-details}
 
@@ -585,6 +638,15 @@ more compact CBOR serialization of the EAR claims-set.
 {::include cddl/examples/ear-cbor-1.diag}
 ~~~
 {: #fig-ex-cbor-1 title="CBOR claims-set: contraindicated appraisal" }
+
+The example in {{fig-ex-cbor-2}} shows an "affirming" appraisal that uses the epoch-based freshness model.
+Both the EAR and the appraisal record contain an Epoch Marker in `em`, which is a CBOR epoch-based time (tag 1).
+The JSON serialization of the same claim-set uses the base64url encoding without padding of the CBOR-encoded Epoch Marker.
+
+~~~cbor-diag
+{::include cddl/examples/ear-cbor-2.diag}
+~~~
+{: #fig-ex-cbor-2 title="CBOR claims-set: epoch-based freshness" }
 
 
 # EAR Extensions {#sec-extensions}
@@ -997,6 +1059,16 @@ The "JWT Claim Name" is equivalent to the "Claim Name" in the JWT registry.
 * Claim Value Type(s): map
 * Change Controller: IESG
 * Specification Document(s): {{sec-ear-appraisal}} of {{&SELF}}
+
+### EAT Freshness Model
+
+* Claim Name: eat_freshness_model
+* Claim Description: Freshness Model
+* JWT Claim Name: eat_freshness_model
+* Claim Key: 1016 (suggested)
+* Claim Value Type(s): text (JSON) or integer (CBOR)
+* Change Controller: IESG
+* Specification Document(s): {{sec-freshness-model}} of {{&SELF}}
 
 --- back
 
