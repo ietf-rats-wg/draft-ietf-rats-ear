@@ -1130,7 +1130,7 @@ It can be serialized and protected using either CWT or JWT.<a href="#section-abs
       </h2>
 <p id="section-note.1-1">This note is to be removed before publishing as an RFC.<a href="#section-note.1-1" class="pilcrow">¶</a></p>
 <p id="section-note.1-2">
-        The latest revision of this draft can be found at <span><a href="https://thomas-fossati.github.io/draft-ear/draft-fv-rats-ear.html">https://thomas-fossati.github.io/draft-ear/draft-fv-rats-ear.html</a></span>.
+        The latest revision of this draft can be found at <span><a href="https://ietf-rats-wg.github.io/draft-ietf-rats-ear/draft-ietf-rats-ear.html">https://ietf-rats-wg.github.io/draft-ietf-rats-ear/draft-ietf-rats-ear.html</a></span>.
         Status information for this document may be found at <span><a href="https://datatracker.ietf.org/doc/draft-ietf-rats-ear/">https://datatracker.ietf.org/doc/draft-ietf-rats-ear/</a></span>.<a href="#section-note.1-2" class="pilcrow">¶</a></p>
 <p id="section-note.1-3">
         Discussion of this document takes place on the
@@ -1138,7 +1138,7 @@ It can be serialized and protected using either CWT or JWT.<a href="#section-abs
         which is archived at <span><a href="https://mailarchive.ietf.org/arch/browse/rats/">https://mailarchive.ietf.org/arch/browse/rats/</a></span>.
         Subscribe at <span><a href="https://www.ietf.org/mailman/listinfo/rats/">https://www.ietf.org/mailman/listinfo/rats/</a></span>.<a href="#section-note.1-3" class="pilcrow">¶</a></p>
 <p id="section-note.1-4">Source for this draft and an issue tracker can be found at
-        <span><a href="https://github.com/thomas-fossati/draft-ear">https://github.com/thomas-fossati/draft-ear</a></span>.<a href="#section-note.1-4" class="pilcrow">¶</a></p>
+        <span><a href="https://github.com/ietf-rats-wg/draft-ietf-rats-ear">https://github.com/ietf-rats-wg/draft-ietf-rats-ear</a></span>.<a href="#section-note.1-4" class="pilcrow">¶</a></p>
 </section>
 <div id="status-of-memo">
 <section id="section-boilerplate.1">
@@ -1286,6 +1286,9 @@ It can be serialized and protected using either CWT or JWT.<a href="#section-abs
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1.2.3">
                     <p id="section-toc.1-1.6.2.1.2.3.1"><a href="#section-6.1.3" class="auto internal xref">6.1.3</a>.  <a href="#name-githubcom-veraison-rust-ear" class="internal xref"><code>github.com/veraison/rust-ear</code></a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1.2.4">
+                    <p id="section-toc.1-1.6.2.1.2.4.1"><a href="#section-6.1.4" class="auto internal xref">6.1.4</a>.  <a href="#name-githubcom-veraison-python-e" class="internal xref"><code>github.com/veraison/python-ear</code></a></p>
 </li>
                 </ul>
 </li>
@@ -2602,8 +2605,8 @@ fit".<a href="#section-6-2" class="pilcrow">¶</a></p>
         </h3>
 <p id="section-6.1-1">The organization responsible for this implementation is Project Veraison, a
 Linux Foundation project hosted at the Confidential Computing Consortium.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
-<p id="section-6.1-2">The organization currently provides three separate implementations: one in
-Golang, one in Rust and another in C17.<a href="#section-6.1-2" class="pilcrow">¶</a></p>
+<p id="section-6.1-2">The organization currently provides four separate implementations: one in
+Golang, one in Rust, one in Python and another in C17.<a href="#section-6.1-2" class="pilcrow">¶</a></p>
 <p id="section-6.1-3">The developers can be contacted on the Zulip channel:
 <span><a href="https://veraison.zulipchat.com/#narrow/stream/357929-EAR/">https://veraison.zulipchat.com/#narrow/stream/357929-EAR/</a></span>.<a href="#section-6.1-3" class="pilcrow">¶</a></p>
 <div id="githubcomveraisonear">
@@ -2615,7 +2618,7 @@ Golang, one in Rust and another in C17.<a href="#section-6.1-2" class="pilcrow">
 package that allows encoding, decoding, signing and verification of EAR
 payloads together with a CLI (<code>arc</code>) to create, verify and visualize EARs on
 the command line.
-The maturity level is currently alpha, and only the JWT serialization is
+The maturity level is currently alpha; both JWT and CWT serializations are
 implemented.
 The license is Apache 2.0.
 The package is used by the Project Veraison Verifier to produce Attestation
@@ -2643,11 +2646,21 @@ Results.<a href="#section-6.1.2-1" class="pilcrow">¶</a></p>
           </h4>
 <p id="section-6.1.3-1">The software, hosted at <span><a href="https://github.com/veraison/rust-ear">https://github.com/veraison/rust-ear</a></span>, provides a
 Rust (2021 edition) library that allows verification and partial decoding of
-EAR payloads. The maturity level is currently pre-alpha, with limitted
-algorithm support.  Both JWT and COSE serializations are implemented.  The
+EAR payloads. The maturity level is currently alpha.
+Both JWT and COSE serializations are implemented.  The
 license is Apache 2.0.  The library targets Verifiers that need to produce
 Attestation Results as well as Relying Party applications that need to verify
 and consume Attestation Results.<a href="#section-6.1.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="githubcomveraisonpython-ear">
+<section id="section-6.1.4">
+          <h4 id="name-githubcom-veraison-python-e">
+<a href="#section-6.1.4" class="section-number selfRef">6.1.4. </a><a href="#name-githubcom-veraison-python-e" class="section-name selfRef"><code>github.com/veraison/python-ear</code></a>
+          </h4>
+<p id="section-6.1.4-1">The software, hosted at <span><a href="https://github.com/veraison/python-ear">https://github.com/veraison/python-ear</a></span>, provides a Python library that allows verification and decoding of EAR payloads.
+The maturity level is currently pre-alpha; both JWT and CWT serializations are implemented.
+The library targets Relying Party applications that need to verify Attestation Results.<a href="#section-6.1.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -3695,7 +3708,7 @@ F9BNTlWWndMWGd3b1p6TjBXeHVCUGpwYVdpV3NmQ1EifX19fQ.3Ym-f1LEgamxePUM7h\
       </h2>
 <p id="appendix-C-1"><span class="cref">Note to RFC Editor: please remove before publication.</span><a href="#appendix-C-1" class="pilcrow">¶</a></p>
 <p id="appendix-C-2">The list of currently open issues for this document can be found at
-<span><a href="https://github.com/thomas-fossati/draft-ear/issues">https://github.com/thomas-fossati/draft-ear/issues</a></span>.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
+<span><a href="https://github.com/ietf-rats-wg/draft-ietf-rats-ear/issues">https://github.com/ietf-rats-wg/draft-ietf-rats-ear/issues</a></span>.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="acknowledgments">
@@ -3713,6 +3726,7 @@ Jerry Yu,
 Mikko Ylinen,
 Raghuram Yeluri,
 Simon Frost,
+Steven Bellock,
 Tobin Feldman-Fitzthum,
 Yogesh Deshpande
 for helpful comments and discussions that have shaped this document.<a href="#appendix-D-1" class="pilcrow">¶</a></p>

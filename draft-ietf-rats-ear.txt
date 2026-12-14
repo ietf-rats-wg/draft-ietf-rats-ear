@@ -39,8 +39,8 @@ About This Document
 
    This note is to be removed before publishing as an RFC.
 
-   The latest revision of this draft can be found at https://thomas-
-   fossati.github.io/draft-ear/draft-fv-rats-ear.html.  Status
+   The latest revision of this draft can be found at https://ietf-rats-
+   wg.github.io/draft-ietf-rats-ear/draft-ietf-rats-ear.html.  Status
    information for this document may be found at
    https://datatracker.ietf.org/doc/draft-ietf-rats-ear/.
 
@@ -50,7 +50,7 @@ About This Document
    Subscribe at https://www.ietf.org/mailman/listinfo/rats/.
 
    Source for this draft and an issue tracker can be found at
-   https://github.com/thomas-fossati/draft-ear.
+   https://github.com/ietf-rats-wg/draft-ietf-rats-ear.
 
 Status of This Memo
 
@@ -114,6 +114,7 @@ Table of Contents
        6.1.1.  github.com/veraison/ear
        6.1.2.  github.com/veraison/c-ear
        6.1.3.  github.com/veraison/rust-ear
+       6.1.4.  github.com/veraison/python-ear
    7.  Security Considerations
      7.1.  Releasing Secrets to Published Keys
      7.2.  Binding EAR to the Appraisal Request
@@ -1309,8 +1310,8 @@ Table of Contents
    Veraison, a Linux Foundation project hosted at the Confidential
    Computing Consortium.
 
-   The organization currently provides three separate implementations:
-   one in Golang, one in Rust and another in C17.
+   The organization currently provides four separate implementations:
+   one in Golang, one in Rust, one in Python and another in C17.
 
    The developers can be contacted on the Zulip channel:
    https://veraison.zulipchat.com/#narrow/stream/357929-EAR/.
@@ -1321,9 +1322,9 @@ Table of Contents
    Golang package that allows encoding, decoding, signing and
    verification of EAR payloads together with a CLI (arc) to create,
    verify and visualize EARs on the command line.  The maturity level is
-   currently alpha, and only the JWT serialization is implemented.  The
-   license is Apache 2.0.  The package is used by the Project Veraison
-   Verifier to produce Attestation Results.
+   currently alpha; both JWT and CWT serializations are implemented.
+   The license is Apache 2.0.  The package is used by the Project
+   Veraison Verifier to produce Attestation Results.
 
 6.1.2.  github.com/veraison/c-ear
 
@@ -1339,11 +1340,18 @@ Table of Contents
    The software, hosted at https://github.com/veraison/rust-ear,
    provides a Rust (2021 edition) library that allows verification and
    partial decoding of EAR payloads.  The maturity level is currently
-   pre-alpha, with limitted algorithm support.  Both JWT and COSE
-   serializations are implemented.  The license is Apache 2.0.  The
-   library targets Verifiers that need to produce Attestation Results as
-   well as Relying Party applications that need to verify and consume
-   Attestation Results.
+   alpha.  Both JWT and COSE serializations are implemented.  The
+   license is Apache 2.0.  The library targets Verifiers that need to
+   produce Attestation Results as well as Relying Party applications
+   that need to verify and consume Attestation Results.
+
+6.1.4.  github.com/veraison/python-ear
+
+   The software, hosted at https://github.com/veraison/python-ear,
+   provides a Python library that allows verification and decoding of
+   EAR payloads.  The maturity level is currently pre-alpha; both JWT
+   and CWT serializations are implemented.  The library targets Relying
+   Party applications that need to verify Attestation Results.
 
 7.  Security Considerations
 
@@ -2157,14 +2165,14 @@ Appendix C.  Open Issues
    // Note to RFC Editor: please remove before publication.
 
    The list of currently open issues for this document can be found at
-   https://github.com/thomas-fossati/draft-ear/issues.
+   https://github.com/ietf-rats-wg/draft-ietf-rats-ear/issues.
 
 Acknowledgments
 
    Many thanks to Dave Thaler, Dhawal Kumar, Ding Ma, Greg Kostal,
    Hannes Tschofenig, Jerry Yu, Mikko Ylinen, Raghuram Yeluri, Simon
-   Frost, Tobin Feldman-Fitzthum, Yogesh Deshpande for helpful comments
-   and discussions that have shaped this document.
+   Frost, Steven Bellock, Tobin Feldman-Fitzthum, Yogesh Deshpande for
+   helpful comments and discussions that have shaped this document.
 
 Authors' Addresses
 
