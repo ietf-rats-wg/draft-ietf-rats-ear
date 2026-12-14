@@ -5,12 +5,12 @@
 Remote ATtestation ProcedureS                                 T. Fossati
 Internet-Draft                                                    NVIDIA
 Intended status: Standards Track                                 E. Voit
-Expires: 14 June 2027                                              Cisco
+Expires: 17 June 2027                                              Cisco
                                                              S. Trofimov
                                                              Arm Limited
                                                              H. Birkholz
                                                           Fraunhofer SIT
-                                                        11 December 2026
+                                                        14 December 2026
 
 
                         EAT Attestation Results
@@ -67,7 +67,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 14 June 2027.
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
@@ -233,12 +233,16 @@ Table of Contents
 
    ; JSON EAR: a JSON-Selector array.  The "BUNDLE" and "DIGEST" selectors
    ; of RFC 9711 are out of scope for EAR.
-   json-nested-token = [type: "JWT", nested-token: jwt-compact] /
-                       [type: "CBOR", nested-token: eat.base64-url-text]
+   json-selector-jwt = [type: "JWT", nested-token: jwt-compact]
+   json-selector-cbor = [type: "CBOR", nested-token: eat.base64-url-text]
+   json-nested-token = json-selector-jwt / json-selector-cbor
 
-   ; CBOR EAR: a JWT is a text string; a CWT is a byte string that wraps a
-   ; CBOR-tagged CWT, i.e., tag 61 around a tagged COSE message (RFC 8392).
-   cbor-nested-token = jwt-compact / (bstr .cbor cwt-tagged-message)
+   ; CBOR EAR: a JWT is a text string containing a JSON-encoded
+   ; JSON-Selector (Section 4.2.18 of RFC 9711); a CWT is a byte string that
+   ; wraps a CBOR-tagged CWT, i.e., tag 61 around a tagged COSE message
+   ; (RFC 8392).
+   cbor-nested-token = (tstr .json json-selector-jwt) /
+                       (bstr .cbor cwt-tagged-message)
 
    ; JWS Compact Serialization (RFC 7515)
    jwt-compact =
@@ -827,10 +831,11 @@ Table of Contents
       serialized sub-EAR nested inside a CWT-serialized top-level EAR,
       or vice versa).  The nested token's encoding is self-describing,
       so the consumer needs no out-of-band knowledge of it.  In a CBOR
-      EAR, a JWT is a text string and a CWT is a byte string that wraps
-      a CBOR-tagged CWT.  The CBOR tag found after removing the byte
-      string wrapping identifies the type of token.  In a JSON EAR, it
-      is given by the JSON-Selector name, "JWT" or "CBOR"
+      EAR, a JWT is a text string containing a JSON-encoded JSON-
+      Selector (["JWT", "<compact JWS>"]), and a CWT is a byte string
+      that wraps a CBOR-tagged CWT.  The CBOR tag found after removing
+      the byte string wrapping identifies the type of token.  In a JSON
+      EAR, it is given by the JSON-Selector name, "JWT" or "CBOR"
       (Section 4.2.18 of [RFC9711]).  EAR restricts Nested-Token to its
       "JWT" and "CBOR" forms; the "BUNDLE" and "DIGEST" forms defined by
       [RFC9711] for detached claims-sets are out of scope for EAR.  The
@@ -870,15 +875,17 @@ Table of Contents
    B's confidential computing Verifier, whose EAR is tunnelled opaquely
    as a Nested-Token, JWT-serialized regardless of the serialization of
    the enclosing token.  The Lead Verifier's ear_status reflects the
-   worst status found across all three; the one it cannot itself parse
-   is accounted for as incomplete.
+   worst status found across all three.  It does not support the
+   signature scheme of Vendor-B's token, so it cannot verify the "gpu"
+   submod and accounts for it as incomplete, which makes incomplete the
+   overall status.
 
    =============== NOTE: '\' line wrapping per RFC 8792 ================
 
    {
      "eat_profile": "tag:ietf.org,2026:rats/ear#07",
      "iat": 1666529184,
-     "ear_status": "warning",
+     "ear_status": "incomplete",
      "ear_components_bound": "bound",
      "ear_verifier_id": {
        "developer": "https://veraison-project.org",
@@ -913,9 +920,14 @@ Table of Contents
        "gpu": [
          "JWT",
          "eyJhbGciOiJFUzI1NiJ9.\
-   eyJlYXRfcHJvZmlsZSI6InRhZzppZXRmLm9yZywyMDI2OnJhdHMvZWFyIzA0IiwiaWF0\
-   IjoxNjY2NTI5MTAwLCJlYXJfc3RhdHVzIjoiYWZmaXJtaW5nIn0.\
-                            QjJyZlBoM0tzWjF2WHdRbjlMbURhU3lFb1RjNGdIak0"
+   eyJlYXRfcHJvZmlsZSI6InRhZzppZXRmLm9yZywyMDI2OnJhdHMvZWFyIzA3IiwiaWF0\
+   IjoxNjY2NTI5MTAwLCJlYXJfc3RhdHVzIjoiYWZmaXJtaW5nIiwiZWFyX3ZlcmlmaWVy\
+   X2lkIjp7ImRldmVsb3BlciI6Imh0dHBzOi8vdmVuZG9yLWIuZXhhbXBsZS9ncHUtdmVy\
+   aWZpZXIiLCJidWlsZCI6ImdwdS12ZXJpZmllciAyLjAuMSJ9LCJzdWJtb2RzIjp7Imdw\
+   dSI6eyJlYXJfc3RhdHVzIjoiYWZmaXJtaW5nIiwiZWFyX3RydXN0d29ydGhpbmVzc192\
+   ZWN0b3IiOnsiaGFyZHdhcmUiOjJ9fX19.\
+   ASNFZ4mrze8BI0VniavN7wEjRWeJq83vASNFZ4mrze8BI0VniavN7wEjRWeJq83vASNF\
+                                                     Z4mrze8BI0VniavN7w"
        ]
      }
    }
@@ -1124,7 +1136,8 @@ Table of Contents
    The example in Figure 7 shows the two ways a Nested-Token can appear
    in a CBOR EAR (see Section 3.7).  The "cpu" submod is a CWT, carried
    as a byte string that wraps a CBOR-tagged CWT (tag 61 COSE_Sign1).
-   The "gpu" submod is a JWT, carried as a text string.
+   The "gpu" submod is a JWT, carried as a text string containing a
+   JSON-encoded JSON-Selector.
 
    =============== NOTE: '\' line wrapping per RFC 8792 ================
 
@@ -1157,14 +1170,14 @@ Table of Contents
    0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123\
            456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'
        ])) >>,
-       "gpu": "eyJhbGciOiJFUzI1NiJ9.\
+       "gpu": "[\"JWT\",\"eyJhbGciOiJFUzI1NiJ9.\
    eyJlYXRfcHJvZmlsZSI6InRhZzppZXRmLm9yZywyMDI2OnJhdHMvZWFyIzA3IiwiaWF0\
    IjoxNjY2NTI5MTUwLCJlYXJfdmVyaWZpZXJfaWQiOnsiZGV2ZWxvcGVyIjoiaHR0cHM6\
    Ly92ZW5kb3ItYi5leGFtcGxlL2dwdS12ZXJpZmllciIsImJ1aWxkIjoiZ3B1LXZlcmlm\
    aWVyIDIuMC4xIn0sInN1Ym1vZHMiOnsiZ3B1Ijp7ImVhcl9zdGF0dXMiOiJhZmZpcm1p\
    bmciLCJlYXJfdHJ1c3R3b3J0aGluZXNzX3ZlY3RvciI6eyJoYXJkd2FyZSI6Mn19fX0.\
    ASNFZ4mrze8BI0VniavN7wEjRWeJq83vASNFZ4mrze8BI0VniavN7wEjRWeJq83vASNF\
-                                                     Z4mrze8BI0VniavN7w"
+                                                  Z4mrze8BI0VniavN7w\"]"
      }
    }
 
@@ -1951,14 +1964,17 @@ Appendix A.  Collated CDDL
    cmw-record = eat.JC<cmw.json-record, cmw.cbor-record>
    $submod-value /= EAR-appraisal / EAR / nested-token-type
    nested-token-type = eat.JC<json-nested-token, cbor-nested-token>
-   json-nested-token = [
-       type: "JWT",
-       nested-token: jwt-compact,
-   ] / [
-       type: "CBOR",
-       nested-token: eat.base64-url-text,
+   json-selector-jwt = [
+     type: "JWT",
+     nested-token: jwt-compact,
    ]
-   cbor-nested-token = jwt-compact / bstr .cbor cwt-tagged-message
+   json-selector-cbor = [
+     type: "CBOR",
+     nested-token: eat.base64-url-text,
+   ]
+   json-nested-token = json-selector-jwt / json-selector-cbor
+   cbor-nested-token = tstr .json json-selector-jwt / bstr .cbor cwt-\
+                                                          tagged-message
    jwt-compact = tstr .regexp "[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-\
                                                                z0-9_-]*"
    cwt-tagged-message = #6.61(cose-tagged-message)
