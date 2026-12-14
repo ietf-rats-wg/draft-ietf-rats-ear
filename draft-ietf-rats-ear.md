@@ -478,7 +478,8 @@ different serialization than the enclosing token (e.g., a JWT-serialized
 sub-EAR nested inside a CWT-serialized top-level EAR, or vice versa).
 The nested token's encoding is self-describing, so the consumer needs no
 out-of-band knowledge of it.
-In a CBOR EAR, a JWT is a text string and a CWT is a byte string that wraps a
+In a CBOR EAR, a JWT is a text string containing a JSON-encoded `JSON-Selector`
+(`["JWT", "<compact JWS>"]`), and a CWT is a byte string that wraps a
 CBOR-tagged CWT.  The CBOR tag found after removing the byte string wrapping
 identifies the type of token.
 In a JSON EAR, it is given by the `JSON-Selector` name, `"JWT"` or `"CBOR"`
@@ -521,7 +522,9 @@ confidential computing Verifier, whose EAR is tunnelled opaquely as a
 `Nested-Token`, JWT-serialized regardless of the serialization of the
 enclosing token.
 The Lead Verifier's `ear_status` reflects the worst status found across all
-three; the one it cannot itself parse is accounted for as `incomplete`.
+three.  It does not support the signature scheme of Vendor-B's token, so it
+cannot verify the "gpu" submod and accounts for it as `incomplete`, which
+makes `incomplete` the overall status.
 
 ~~~cbor-diag
 {::include-fold cddl/examples/ear-json-3.diag}
@@ -591,7 +594,7 @@ more compact CBOR serialization of the EAR claims-set.
 
 The example in {{fig-ex-cbor-2}} shows the two ways a `Nested-Token` can appear in a CBOR EAR (see {{sec-nested-submods}}).
 The "cpu" submod is a CWT, carried as a byte string that wraps a CBOR-tagged CWT (tag 61 COSE_Sign1).
-The "gpu" submod is a JWT, carried as a text string.
+The "gpu" submod is a JWT, carried as a text string containing a JSON-encoded `JSON-Selector`.
 
 ~~~cbor-diag
 {::include-fold cddl/examples/ear-cbor-2.diag}

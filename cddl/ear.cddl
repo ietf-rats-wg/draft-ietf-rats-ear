@@ -40,12 +40,16 @@ nested-token-type = eat.JC<json-nested-token, cbor-nested-token>
 
 ; JSON EAR: a JSON-Selector array.  The "BUNDLE" and "DIGEST" selectors
 ; of RFC 9711 are out of scope for EAR.
-json-nested-token = [type: "JWT", nested-token: jwt-compact] /
-                    [type: "CBOR", nested-token: eat.base64-url-text]
+json-selector-jwt = [type: "JWT", nested-token: jwt-compact]
+json-selector-cbor = [type: "CBOR", nested-token: eat.base64-url-text]
+json-nested-token = json-selector-jwt / json-selector-cbor
 
-; CBOR EAR: a JWT is a text string; a CWT is a byte string that wraps a
-; CBOR-tagged CWT, i.e., tag 61 around a tagged COSE message (RFC 8392).
-cbor-nested-token = jwt-compact / (bstr .cbor cwt-tagged-message)
+; CBOR EAR: a JWT is a text string containing a JSON-encoded
+; JSON-Selector (Section 4.2.18 of RFC 9711); a CWT is a byte string that
+; wraps a CBOR-tagged CWT, i.e., tag 61 around a tagged COSE message
+; (RFC 8392).
+cbor-nested-token = (tstr .json json-selector-jwt) /
+                    (bstr .cbor cwt-tagged-message)
 
 ; JWS Compact Serialization (RFC 7515)
 jwt-compact =
