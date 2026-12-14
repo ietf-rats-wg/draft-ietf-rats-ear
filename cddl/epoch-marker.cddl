@@ -1,0 +1,14 @@
+;# import rfc9711 as eat
+
+; The em claim of draft-ietf-rats-epoch-markers.  In JSON, the value is the
+; base64url encoding, without padding, of the CBOR-encoded Epoch Marker.
+; The claim key is not yet allocated and the JSON name is provisional
+; (see ietf-rats-wg/draft-ietf-rats-epoch-marker#99).
+em-label = eat.JC<"em", 2000>
+
+em-type = eat.JC<text .b64u (bytes .cbor epoch-marker), epoch-marker>
+
+; Placeholder for the type defined in draft-ietf-rats-epoch-markers.
+; To be replaced by an import once available.
+; (see https://github.com/ietf-rats-wg/draft-ietf-rats-epoch-marker/issues/100)
+epoch-marker = any

@@ -1,0 +1,22 @@
+{
+  "eat_profile": "tag:ietf.org,2026:rats/ear#07",
+  "iat": 1666529184,
+  "em": "wRpjVTdM",
+  "eat_freshness_model": "epoch",
+  "ear_verifier_id": {
+    "developer": "https://veraison-project.org",
+    "build": "vts 0.0.1"
+  },
+  "submods": {
+    "PSA": {
+      "em": "wRpjVTdC",
+      "eat_freshness_model": "epoch",
+      "ear_status": "affirming",
+      "ear_trustworthiness_vector": {
+        "instance-identity": 2,
+        "executables": 2,
+        "hardware": 2
+      }
+    }
+  }
+}

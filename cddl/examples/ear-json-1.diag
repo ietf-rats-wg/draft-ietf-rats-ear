@@ -1,6 +1,8 @@
 {
   "eat_profile": "tag:ietf.org,2026:rats/ear#07",
   "iat": 1666529184,
+  "eat_nonce": "AQIDBAUGBwgJCgsMDQ4PEA",
+  "eat_freshness_model": "nonce",
   "ear_verifier_id": {
     "developer": "https://veraison-project.org",
     "build": "vts 0.0.1"
@@ -15,6 +17,7 @@
   ],
   "submods": {
     "PSA": {
+      "eat_freshness_model": "nonce",
       "ear_status": "contraindicated",
       "ear_status_details": [
         "The 'executables' category is contraindicated."

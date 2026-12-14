@@ -1,6 +1,8 @@
 {
   265: "tag:ietf.org,2026:rats/ear#07",
   6: 1666529184,
+  10: h'0102030405060708090a0b0c0d0e0f10',
+  1016: 1,
   1004: {
     0: "https://veraison-project.org",
     1: "vts 0.0.1"
@@ -16,6 +18,7 @@
   ],
   266: {
     "PSA": {
+      1016: 1,
       1000: 96,
       1010: [ "The 'executables' category is contraindicated." ],
       1001: {
