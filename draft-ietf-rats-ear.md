@@ -699,13 +699,13 @@ Media types for EAR are automatically derived from the base EAT media type
 For example, a JWT serialization would use:
 
 ~~~
-application/eat-jwt; eat_profile="tag:ietf.org,2026:rats/ear#07"
+application/eat+jwt; eat_profile="tag:ietf.org,2026:rats/ear#07"
 ~~~
 
 A CWT serialization would instead use:
 
 ~~~
-application/eat-cwt; eat_profile="tag:ietf.org,2026:rats/ear#07"
+application/eat+cwt; eat_profile="tag:ietf.org,2026:rats/ear#07"
 ~~~
 
 # Implementation Status
