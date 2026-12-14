@@ -19,8 +19,7 @@ EAR-appraisal = {
 
 status-label = eat.JC<"ear_status", 1000>
 
-; The none tier is the neutral element of the status roll-up, and is not a valid
-; status.
+; The none tier is the neutral element of the status roll-up, and is not a valid status.
 status-type = ar4si.trustworthiness-tier-affirming-label /
               ar4si.trustworthiness-tier-warning-label /
               ar4si.trustworthiness-tier-contraindicated-label /
