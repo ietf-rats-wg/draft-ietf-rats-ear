@@ -1,0 +1,11 @@
+;# import rfc9711 as eat
+
+; The freshness models of Section 10 of RFC 9334.  The set is closed.
+eat-freshness-model-label = eat.JC<"eat_freshness_model", 1016>
+
+freshness-model-type = freshness-model-nonce-label /
+                       freshness-model-timestamp-label /
+                       freshness-model-epoch-label
+freshness-model-nonce-label = eat.JC<"nonce", 1>
+freshness-model-timestamp-label = eat.JC<"timestamp", 2>
+freshness-model-epoch-label = eat.JC<"epoch", 3>
